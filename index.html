@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f7d5b" />
+  <title>天天练练精气神｜康养打卡</title>
+  <style>
+    :root{--green:#2f7d5b;--green-dark:#1f5c43;--green-light:#e8f4ec;--bg:#f5f8f3;--text:#24352b;--muted:#65756b;--line:#e5eee8;--danger:#c0504d;--radius:24px;--shadow:0 12px 32px rgba(47,125,91,.10)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.6}
+    .app{max-width:560px;min-height:100vh;margin:0 auto;padding:20px 16px calc(92px + env(safe-area-inset-bottom))}
+    .hero{background:linear-gradient(135deg,var(--green),#74b98c);color:#fff;border-radius:28px;padding:28px 24px;box-shadow:var(--shadow)}
+    .hero h1{margin:0;font-size:29px;line-height:1.25}.hero p{margin:9px 0 0;opacity:.92}.hero .hello{margin-top:18px;font-size:20px;font-weight:800}
+    .card{background:#fff;border-radius:var(--radius);padding:21px;margin:15px 0;box-shadow:var(--shadow)}
+    .title{font-size:22px;font-weight:800;color:var(--green-dark);margin:0 0 8px}.subtitle{color:var(--muted);margin:0}.muted{color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat{background:#fff;border-radius:22px;padding:17px 8px;text-align:center;box-shadow:var(--shadow)}.num{font-size:29px;font-weight:900;color:var(--green)}.label{color:var(--muted);font-size:14px;margin-top:2px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}.activity{border:2px solid var(--line);background:#fbfdfb;border-radius:20px;padding:17px 14px;cursor:pointer}.activity.active{border-color:var(--green);background:var(--green-light)}.activity .icon{font-size:38px}.activity .name{font-weight:800;font-size:19px;margin-top:5px}.activity .desc{color:var(--muted);font-size:14px;margin-top:3px}
+    label{display:block;font-weight:700;margin:17px 0 8px}input,textarea,select{width:100%;border:1px solid var(--line);background:#f6f9f6;border-radius:16px;padding:14px;font:inherit;color:var(--text);outline:none}input:focus,textarea:focus{border-color:var(--green);background:#fff}textarea{min-height:88px;resize:vertical}
+    .range-row{display:flex;align-items:center;gap:14px}input[type=range]{flex:1;padding:0;accent-color:var(--green)}.range-value{min-width:78px;text-align:right;color:var(--green);font-weight:800}
+    button{border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;cursor:pointer}.primary{width:100%;background:var(--green);color:#fff;margin-top:17px}.secondary{width:100%;background:var(--green-light);color:var(--green)}.danger{width:100%;background:#fff1f0;color:var(--danger)}.small{padding:8px 14px;font-size:14px}.tag{display:inline-block;background:var(--green-light);color:var(--green);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+    .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.filter{white-space:nowrap;background:#fff;color:var(--muted);padding:9px 16px;border-radius:999px;font-size:15px;box-shadow:var(--shadow)}.filter.active{background:var(--green);color:#fff}
+    .tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}.tab{text-align:center;color:#7a8a7f;font-size:12px;padding:5px;cursor:pointer}.tab .ico{display:block;font-size:22px;margin-bottom:2px}.tab.active{color:var(--green);font-weight:800}
+    .page{display:none}.page.active{display:block}.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:rgba(31,92,67,.95);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:88vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;padding:24px;z-index:40}.modal-mask.show{display:flex}.modal{width:100%;max-width:380px;background:#fff;border-radius:24px;padding:24px}.modal h3{margin:0 0 10px;color:var(--green-dark)}.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions button{flex:1}.cancel{background:#eef2ef;color:#526158}.ok{background:var(--green);color:#fff}
+    .record{position:relative}.record-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.record-name{font-size:19px;font-weight:800}.meta{color:var(--muted);font-size:15px;margin-top:5px}.note{margin-top:10px;background:#f6f9f6;border-radius:14px;padding:12px}.delete{position:absolute;right:16px;bottom:14px;background:#fff1f0;color:var(--danger);padding:7px 14px;font-size:14px}
+    .empty{text-align:center;color:var(--muted);padding:34px 16px}.empty .big{font-size:54px;margin-bottom:8px}.notice{background:#fff8e6;color:#7a5b00;border-radius:18px;padding:14px;font-size:15px}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <h1>天天练练精气神</h1>
+      <p>八段锦 · 五禽戏 · 健康讲座 · 其他活动</p>
+      <div class="hello" id="helloName">您好！</div>
+      <button class="primary" onclick="switchPage('checkin')">立即打卡</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="homeTotal">0</div><div class="label">累计打卡</div></div>
+      <div class="stat"><div class="num" id="homeStreak">0</div><div class="label">连续天数</div></div>
+      <div class="stat"><div class="num" id="homePoints">0</div><div class="label">积分</div></div>
+    </div>
+    <div class="card">
+      <h2 class="title">今日状态</h2>
+      <p class="subtitle" id="todayStatus">今天还没有打卡，完成活动后记得记录。</p>
+    </div>
+    <div class="card">
+      <h2 class="title">可参与活动</h2>
+      <div class="grid" id="homeActivities"></div>
+    </div>
+    <div class="card">
+      <h2 class="title">温馨提示</h2>
+      <p class="subtitle">练习时量力而行，动作缓慢；如有头晕、胸闷、关节疼痛等不适，请立即停止并咨询医护人员。</p>
+    </div>
+    <div class="notice">当前是纯前端版本：记录保存在这台手机或这个浏览器里，不会同步给其他老人。</div>
+  </section>
+
+  <section id="page-checkin" class="page">
+    <div class="card">
+      <h2 class="title">选择今天参加的活动</h2>
+      <div class="grid" id="checkinActivities"></div>
+    </div>
+    <div class="card">
+      <h2 class="title">活动时长</h2>
+      <div class="range-row">
+        <input id="duration" type="range" min="5" max="120" step="5" value="30">
+        <div class="range-value"><span id="durationValue">30</span> 分钟</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="title">补充信息（选填）</h2>
+      <label for="location">地点</label>
+      <input id="location" placeholder="例如：社区小广场">
+      <label for="note">身体感受或备注</label>
+      <textarea id="note" placeholder="例如：今天动作做得很舒展"></textarea>
+    </div>
+    <button class="primary" onclick="submitCheckin()">确认打卡，获得 <span id="pointsText">10</span> 积分</button>
+    <div class="card">
+      <h2 class="title">今日已打卡</h2>
+      <div id="todayRecords"></div>
+    </div>
+  </section>
+
+  <section id="page-records" class="page">
+    <div class="card">
+      <h2 class="title">我的统计</h2>
+      <div class="stats">
+        <div class="stat"><div class="num" id="sumTotal">0</div><div class="label">总次数</div></div>
+        <div class="stat"><div class="num" id="sumPoints">0</div><div class="label">总积分</div></div>
+        <div class="stat"><div class="num" id="sumStreak">0</div><div class="label">连续天数</div></div>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <div class="filter active" data-filter="all">全部</div>
+      <div class="filter" data-filter="baduanjin">八段锦</div>
+      <div class="filter" data-filter="wuqinxi">五禽戏</div>
+      <div class="filter" data-filter="lecture">健康讲座</div>
+      <div class="filter" data-filter="other">其他</div>
+    </div>
+    <div id="recordList"></div>
+  </section>
+
+  <section id="page-profile" class="page">
+    <div class="card" style="text-align:center">
+      <div style="font-size:76px">👵</div>
+      <h2 class="title" id="profileName">社区老人</h2>
+      <p class="subtitle" id="profileStats">累计打卡 0 次 · 积分 0</p>
+    </div>
+    <div class="card">
+      <h2 class="title">个人信息</h2>
+      <label for="userName">姓名/昵称</label>
+      <input id="userName" placeholder="请输入姓名或昵称">
+      <label for="userAge">年龄</label>
+      <input id="userAge" type="number" placeholder="选填">
+      <label for="userCommunity">社区</label>
+      <input id="userCommunity" placeholder="选填，如：XX社区">
+      <button class="primary" onclick="saveProfile()">保存信息</button>
+    </div>
+    <div class="card">
+      <h2 class="title">数据备份</h2>
+      <p class="subtitle">可以导出 JSON 文件，换手机或清理浏览器前先备份。</p>
+      <button class="secondary" onclick="exportData()">导出我的数据</button>
+      <label style="margin-top:14px">导入备份文件</label>
+      <input id="importFile" type="file" accept="application/json" onchange="importData(event)">
+    </div>
+    <button class="danger" onclick="clearData()">清空全部打卡数据</button>
+  </section>
+</div>
+
+<nav class="tabs">
+  <div class="tab active" data-page="home" onclick="switchPage('home')"><span class="ico">🏠</span>首页</div>
+  <div class="tab" data-page="checkin" onclick="switchPage('checkin')"><span class="ico">✅</span>打卡</div>
+  <div class="tab" data-page="records" onclick="switchPage('records')"><span class="ico">📋</span>记录</div>
+  <div class="tab" data-page="profile" onclick="switchPage('profile')"><span class="ico">👤</span>我的</div>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <h3 id="modalTitle">确认操作</h3>
+    <p class="subtitle" id="modalText"></p>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">取消</button>
+      <button class="ok" id="modalOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ACTIVITIES=[
+ {id:'baduanjin',name:'八段锦',desc:'舒缓筋骨，循序渐进',icon:'🧘',points:10},
+ {id:'wuqinxi',name:'五禽戏',desc:'模仿五禽，灵活肢体',icon:'🐅',points:10},
+ {id:'lecture',name:'健康讲座',desc:'学习康养知识',icon:'📖',points:15},
+ {id:'other',name:'其他',desc:'其他健康活动',icon:'🌿',points:10}
+];
+const RECORD_KEY='elder_health_records_v3';
+const USER_KEY='elder_health_user_v3';
+let selectedId='baduanjin', currentFilter='all', modalCallback=null;
+
+function getRecords(){try{return JSON.parse(localStorage.getItem(RECORD_KEY)||'[]')}catch{return []}}
+function setRecords(v){localStorage.setItem(RECORD_KEY,JSON.stringify(v))}
+function getUser(){try{return JSON.parse(localStorage.getItem(USER_KEY)||'{}')}catch{return {}}}
+function setUser(v){localStorage.setItem(USER_KEY,JSON.stringify(v))}
+function pad(n){return String(n).padStart(2,'0')}
+function dateKey(d=new Date()){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function dateTime(d=new Date()){return `${dateKey(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function streak(records){const dates=[...new Set(records.map(r=>r.date))].sort().reverse();if(!dates.length)return 0;let n=0,c=new Date();for(const d of dates){if(d===dateKey(c)){n++;c.setDate(c.getDate()-1)}else break}return n}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>el.classList.remove('show'),2200)}
+function openModal(title,text,cb){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;modalCallback=cb;document.getElementById('modalMask').classList.add('show')}
+function closeModal(){document.getElementById('modalMask').classList.remove('show');modalCallback=null}
+document.getElementById('modalOk').onclick=()=>{const cb=modalCallback;closeModal();if(cb)cb()};
+
+function switchPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page));
+ if(page==='home')renderHome();
+ if(page==='checkin')renderToday();
+ if(page==='records')renderRecords();
+ if(page==='profile')renderProfile();
+}
+function renderActivities(){
+ document.getElementById('homeActivities').innerHTML=ACTIVITIES.map(a=>`<div class="activity"><div class="icon">${a.icon}</div><div class="name">${a.name}</div><div class="desc">${a.desc}</div></div>`).join('');
+ document.getElementById('checkinActivities').innerHTML=ACTIVITIES.map(a=>`<div class="activity ${a.id===selectedId?'active':''}" onclick="selectActivity('${a.id}')"><div class="icon">${a.icon}</div><div class="name">${a.name}</div><div class="desc">${a.desc}</div></div>`).join('');
+}
+function selectActivity(id){selectedId=id;const a=ACTIVITIES.find(x=>x.id===id);document.getElementById('pointsText').textContent=a.points;renderActivities()}
+function renderHome(){
+ const u=getUser(),records=getRecords(),today=dateKey();
+ document.getElementById('helloName').textContent=`您好，${u.name||'社区老人'}！`;
+ document.getElementById('homeTotal').textContent=records.length;
+ document.getElementById('homeStreak').textContent=streak(records);
+ document.getElementById('homePoints').textContent=records.reduce((s,r)=>s+r.points,0);
+ document.getElementById('todayStatus').textContent=records.some(r=>r.date===today)?'今天已经打卡，继续保持！':'今天还没有打卡，完成活动后记得记录。';
+}
+function renderToday(){
+ const today=dateKey(),list=getRecords().filter(r=>r.date===today),box=document.getElementById('todayRecords');
+ box.innerHTML=list.length?list.map(r=>`<div class="record-head" style="margin:12px 0"><div class="record-name">${esc(r.activityName)} · ${r.duration}分钟</div><span class="tag">+${r.points}分</span></div>`).join(''):'<p class="muted">还没有记录。</p>';
+}
+function submitCheckin(){
+ const a=ACTIVITIES.find(x=>x.id===selectedId),u=getUser(),records=getRecords(),now=new Date();
+ records.unshift({id:`${now.getTime()}`,userName:u.name||'社区老人',activityId:a.id,activityName:a.name,duration:Number(document.getElementById('duration').value),location:document.getElementById('location').value.trim(),note:document.getElementById('note').value.trim(),points:a.points,date:dateKey(now),time:dateTime(now)});
+ setRecords(records);document.getElementById('location').value='';document.getElementById('note').value='';renderHome();renderToday();toast(`打卡成功，获得 ${a.points} 积分`);
+}
+function renderRecords(){
+ const all=getRecords(),list=currentFilter==='all'?all:all.filter(r=>r.activityId===currentFilter);
+ document.getElementById('sumTotal').textContent=all.length;
+ document.getElementById('sumPoints').textContent=all.reduce((s,r)=>s+r.points,0);
+ document.getElementById('sumStreak').textContent=streak(all);
+ const box=document.getElementById('recordList');
+ box.innerHTML=list.length?list.map(r=>`<div class="card record"><div class="record-head"><div class="record-name">${esc(r.activityName)}</div><span class="tag">+${r.points}分</span></div><div class="meta">${esc(r.time)}</div><div class="meta">时长：${r.duration} 分钟</div>${r.location?`<div class="meta">地点：${esc(r.location)}</div>`:''}${r.note?`<div class="note">${esc(r.note)}</div>`:''}<button class="delete" onclick="deleteRecord('${r.id}')">删除</button></div>`).join(''):'<div class="card empty"><div class="big">📝</div>暂无打卡记录</div>';
+}
+function deleteRecord(id){openModal('删除这条记录？','删除后不可恢复。',()=>{setRecords(getRecords().filter(r=>r.id!==id));renderRecords();renderHome();toast('已删除')})}
+function renderProfile(){
+ const u=getUser(),records=getRecords();
+ document.getElementById('userName').value=u.name||'';document.getElementById('userAge').value=u.age||'';document.getElementById('userCommunity').value=u.community||'';
+ document.getElementById('profileName').textContent=u.name||'社区老人';
+ document.getElementById('profileStats').textContent=`累计打卡 ${records.length} 次 · 积分 ${records.reduce((s,r)=>s+r.points,0)}`;
+}
+function saveProfile(){setUser({name:document.getElementById('userName').value.trim(),age:document.getElementById('userAge').value.trim(),community:document.getElementById('userCommunity').value.trim()});renderProfile();renderHome();toast('信息已保存')}
+function clearData(){openModal('清空全部打卡数据？','此操作不可恢复。',()=>{localStorage.removeItem(RECORD_KEY);renderRecords();renderHome();renderProfile();toast('已清空')})}
+function exportData(){
+ const blob=new Blob([JSON.stringify({user:getUser(),records:getRecords(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='康养打卡备份.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importData(e){
+ const file=e.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.records))throw new Error();openModal('导入备份？','导入会覆盖当前浏览器里的打卡记录。',()=>{setRecords(data.records);if(data.user)setUser(data.user);renderHome();renderRecords();renderProfile();toast('导入成功')})}catch{toast('文件格式不正确')}};
+ reader.readAsText(file);
+}
+document.getElementById('duration').addEventListener('input',e=>document.getElementById('durationValue').textContent=e.target.value);
+document.getElementById('filters').addEventListener('click',e=>{const el=e.target.closest('.filter');if(!el)return;currentFilter=el.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===el));renderRecords()});
+renderActivities();renderHome();renderProfile();
+</script>
+</body>
+</html>
